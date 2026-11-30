@@ -144,6 +144,36 @@
 }
 
 @layer components {
+  /* Home page: every section fills one screen below the sticky header
+     (~7.6rem: hours strip + nav), content centered vertically. */
+  .screen-section {
+    min-height: calc(100svh - 7.6rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .screen-section > :not(.absolute) {
+    width: 100%;
+  }
+
+  /* Best-seller showcase: the next product swings in with a 3D turn and
+     then floats gently. The global reduced-motion rule turns this off. */
+  .showcase-stage {
+    perspective: 1200px;
+  }
+  .showcase-in-next {
+    animation: showcase-in-next 0.7s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+  .showcase-in-prev {
+    animation: showcase-in-prev 0.7s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+  .showcase-float {
+    animation: showcase-float 5s ease-in-out infinite;
+  }
+  .showcase-text-in {
+    animation: showcase-text-in 0.5s 0.2s ease-out both;
+  }
+
   /* Wood-panel section, like the shop counter in golden morning light. */
   .wood-panel {
     background-color: var(--wood);
@@ -193,5 +223,48 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@keyframes showcase-in-next {
+  from {
+    opacity: 0;
+    transform: translateX(40%) rotateY(-75deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes showcase-in-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-40%) rotateY(75deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes showcase-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes showcase-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
