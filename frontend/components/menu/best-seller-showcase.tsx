@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import {useRef, useState} from 'react';
 import Link from 'next/link';
 import {ArrowRight, ChevronLeft, ChevronRight} from 'lucide-react';
 import {Heart} from '@/components/brand/doodles';
@@ -12,18 +12,29 @@ import {cn} from '@/lib/utils';
 
 type Item = MenuItem & {categoryName: string};
 
+const SWIPE_PX = 50;
+
+/** Steps from the current card to card i, the short way round (-2, -1, 0, 1, 2…). */
+function offsetFrom(index: number, i: number, count: number) {
+  let offset = (i - index + count) % count;
+  if (offset > count / 2) offset -= count;
+  return offset;
+}
+
 /**
- * One best seller at a time in the middle of the page. Next / Previous swing
- * the next product in with a 3D turn (.showcase-* in globals.css; the global
+ * Card carousel: the current best seller large in the middle, its neighbours
+ * smaller and turned away on each side. Next / Previous, a swipe or the arrow
+ * keys slide everything over (.coverflow-* in globals.css; the global
  * reduced-motion rule turns the motion off).
  */
 export function BestSellerShowcase({items}: {items: Item[]}) {
-  const [{index, dir}, setView] = useState<{index: number; dir: 'next' | 'prev'}>({index: 0, dir: 'next'});
+  const [index, setIndex] = useState(0);
+  const swipeStart = useRef<number | null>(null);
+  const swiped = useRef(false);
   const count = items.length;
   const item = items[index];
 
-  const go = (step: 1 | -1) => setView({index: (index + step + count) % count, dir: step === 1 ? 'next' : 'prev'});
-  const jump = (to: number) => to !== index && setView({index: to, dir: to > index ? 'next' : 'prev'});
+  const go = (step: number) => setIndex(current => (current + step + count) % count);
 
   return (
     <div
@@ -40,20 +51,75 @@ export function BestSellerShowcase({items}: {items: Item[]}) {
         {item.name}, {index + 1} of {count}
       </p>
 
-      <div className="showcase-stage w-[min(100%,22rem,36svh)] min-w-56">
-        <Link key={`photo-${item.id}`} href={`/menu/${item.slug}`} className={cn('block rounded-[2rem]', `showcase-in-${dir}`)}>
-          <div className="showcase-float">
-            <ProductPhoto
-              url={item.imageUrl}
-              alt={item.name}
-              sizes="(min-width: 640px) 448px, 90vw"
-              className="w-full rounded-[2rem] border-[3px] border-ink shadow-[8px_8px_0_0_var(--ink)]"
-            />
-          </div>
-        </Link>
+      {/* Side cards stick out past this strip; the section clips them (overflow-x-clip). */}
+      <div
+        className="w-full touch-pan-y py-4 select-none"
+        onPointerDown={event => {
+          swipeStart.current = event.clientX;
+          swiped.current = false;
+        }}
+        onPointerUp={event => {
+          if (swipeStart.current === null) return;
+          const dx = event.clientX - swipeStart.current;
+          swipeStart.current = null;
+          if (Math.abs(dx) > SWIPE_PX) {
+            swiped.current = true;
+            go(dx < 0 ? 1 : -1);
+          }
+        }}
+        onClickCapture={event => {
+          // A swipe that ends on the card must not also open it.
+          if (swiped.current) {
+            event.preventDefault();
+            event.stopPropagation();
+            swiped.current = false;
+          }
+        }}
+      >
+        <div className="coverflow-stage relative mx-auto aspect-[4/5] w-[min(72vw,20rem,34svh)] min-w-52">
+          {items.map((entry, i) => {
+            const offset = offsetFrom(index, i, count);
+            const distance = Math.abs(offset);
+            const isCurrent = offset === 0;
+            const card = (
+              <div className={cn('flex h-full flex-col rounded-[1.75rem] border-[3px] border-ink bg-linen p-2.5', isCurrent ? 'shadow-[8px_8px_0_0_var(--ink)]' : 'shadow-[4px_4px_0_0_var(--ink)]')}>
+                <ProductPhoto
+                  url={entry.imageUrl}
+                  alt={isCurrent ? entry.name : ''}
+                  sizes="(min-width: 640px) 320px, 72vw"
+                  className="w-full rounded-[1.25rem] border-2 border-ink/25"
+                />
+                <p className="mt-auto truncate px-1 pt-2 font-hand text-xl text-ink">{entry.name}</p>
+              </div>
+            );
+            return (
+              <div
+                key={entry.id}
+                className="coverflow-card absolute inset-0"
+                style={{
+                  transform: `translateX(${offset * 68}%) scale(${1 - Math.min(distance, 2) * 0.18}) rotateY(${offset * -24}deg)`,
+                  opacity: distance > 2 ? 0 : distance === 2 ? 0.35 : distance === 1 ? 0.8 : 1,
+                  zIndex: 10 - distance,
+                  pointerEvents: distance > 1 ? 'none' : undefined
+                }}
+                aria-hidden={isCurrent ? undefined : true}
+              >
+                {isCurrent ? (
+                  <Link href={`/menu/${entry.slug}`} className="block h-full rounded-[1.75rem]" draggable={false}>
+                    <div className="coverflow-float h-full">{card}</div>
+                  </Link>
+                ) : (
+                  <button type="button" tabIndex={-1} onClick={() => go(offset)} className="block h-full w-full cursor-pointer text-left">
+                    {card}
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
 
-      <div key={`text-${item.id}`} className="showcase-text-in mt-6 max-w-md">
+      <div key={`text-${item.id}`} className="showcase-text-in mt-4 max-w-md">
         <p className="font-hand text-lg tracking-[0.14em] text-ink-soft uppercase">{item.categoryName}</p>
         <h3 className="mt-1 font-hand text-3xl leading-tight text-ink md:text-4xl">
           {item.name}
@@ -74,48 +140,34 @@ export function BestSellerShowcase({items}: {items: Item[]}) {
         </Link>
       </div>
 
-      <div className="mt-6 flex items-center gap-4">
+      <div className="mt-6 flex w-full max-w-md items-center gap-4">
         <button
           type="button"
           onClick={() => go(-1)}
-          className="stamp-shadow flex size-14 items-center justify-center rounded-full border-2 border-ink bg-linen text-ink transition-colors hover:bg-paper-deep"
+          className="stamp-shadow flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-linen text-ink transition-colors hover:bg-paper-deep"
           aria-label="Previous favorite"
         >
           <ChevronLeft aria-hidden="true" className="size-6" />
         </button>
 
-        <div className="flex items-center gap-2">
-          {items.map((entry, i) => (
-            <button
-              key={entry.id}
-              type="button"
-              onClick={() => jump(i)}
-              aria-label={`Show ${entry.name}`}
-              aria-current={i === index ? 'true' : undefined}
-              className="flex size-8 items-center justify-center"
-            >
-              <span
-                className={cn(
-                  'block h-2.5 rounded-full transition-all duration-300',
-                  i === index ? 'w-7 bg-cocoa' : 'w-2.5 bg-ink/30 hover:bg-ink/50'
-                )}
-              />
-            </button>
-          ))}
+        <div className="flex-1">
+          <div className="h-2 overflow-hidden rounded-full border border-ink/40 bg-paper-deep" aria-hidden="true">
+            <div className="h-full rounded-full bg-cocoa transition-[width] duration-500" style={{width: `${((index + 1) / count) * 100}%`}} />
+          </div>
+          <p className="mt-1.5 font-hand text-lg text-ink-soft">
+            {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+          </p>
         </div>
 
         <button
           type="button"
           onClick={() => go(1)}
-          className="stamp-shadow flex size-14 items-center justify-center rounded-full border-2 border-ink bg-cocoa text-cream transition-colors hover:bg-cocoa-dark"
+          className="stamp-shadow flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-cocoa text-cream transition-colors hover:bg-cocoa-dark"
           aria-label="Next favorite"
         >
           <ChevronRight aria-hidden="true" className="size-6" />
         </button>
       </div>
-      <p className="mt-2 font-hand text-lg text-ink-soft">
-        {index + 1} / {count}
-      </p>
     </div>
   );
 }
