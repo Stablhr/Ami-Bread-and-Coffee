@@ -18,7 +18,7 @@ export interface RefreshSessionDocument extends mongoose.Document {
 const RefreshSessionSchema = new Schema<RefreshSessionDocument>(
   {
     jti: {type: String, required: true, unique: true},
-    userId: {type: String, required: true},
+    userId: {type: String, required: true, index: true},
     type: {type: String, enum: ['user', 'admin'], required: true},
     familyId: {type: String, required: true, index: true},
     expiresAt: {type: Date, required: true},

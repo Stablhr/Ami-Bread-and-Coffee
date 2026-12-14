@@ -24,5 +24,12 @@ export const refreshSessionRepository = {
     RefreshSessionModel.updateMany(
       {familyId, revokedAt: null},
       {revokedAt: new Date()}
+    ).exec(),
+
+  /** Signs the account out everywhere (after a password reset or change). */
+  revokeAllForUser: (userId: string, type: 'user' | 'admin') =>
+    RefreshSessionModel.updateMany(
+      {userId, type, revokedAt: null},
+      {revokedAt: new Date()}
     ).exec()
 };

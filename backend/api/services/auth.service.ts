@@ -317,6 +317,7 @@ export const authService = {
 
     await userRepository.updatePassword(user.id, passwordHash);
     await userRepository.clearResetCode(email);
+    await refreshSessionRepository.revokeAllForUser(user.id, 'user');
   },
 
   async changePassword(
@@ -343,6 +344,7 @@ export const authService = {
 
     const passwordHash = await bcrypt.hash(newPassword, 10);
     await repository.updatePassword(userId, passwordHash);
+    await refreshSessionRepository.revokeAllForUser(userId, type);
   },
 
   async login(
