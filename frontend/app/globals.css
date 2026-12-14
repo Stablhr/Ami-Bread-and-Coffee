@@ -179,6 +179,25 @@
   .add-pop {
     animation: add-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
+  /* Paper receipt with a torn (zigzag) bottom edge. */
+  .receipt-edge {
+    --tooth: 14px;
+    -webkit-mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+  }
+  /* Order status stamp lands with a thump; the current tracker step breathes. */
+  .status-stamp {
+    transform: rotate(-8deg);
+    animation: stamp-in 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    mix-blend-mode: multiply;
+  }
+  .step-pulse {
+    animation: step-pulse 2s ease-in-out infinite;
+  }
   .showcase-text-in {
     animation: showcase-text-in 0.5s 0.2s ease-out both;
   }
@@ -274,5 +293,26 @@
   }
   100% {
     transform: none;
+  }
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-8deg) scale(2.2);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+@keyframes step-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(139 69 30 / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgb(139 69 30 / 0);
   }
 }

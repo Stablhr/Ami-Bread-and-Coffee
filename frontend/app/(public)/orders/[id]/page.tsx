@@ -9,7 +9,8 @@ import {RequireRole} from '@/components/auth/require-role';
 import {Heart} from '@/components/brand/doodles';
 import {OrderSummary} from '@/components/cart/order-summary';
 import {PageLoading} from '@/components/layout/page-loading';
-import {StatusBadge, StatusTimeline} from '@/components/orders/status-badge';
+import {ReorderButton} from '@/components/orders/reorder-button';
+import {StatusBadge, StatusStamp, StatusTimeline} from '@/components/orders/status-badge';
 import {buttonVariants} from '@/components/ui/button';
 import {getFriendlyErrorMessage} from '@/lib/api/getFriendlyErrorMessage';
 import {useMyOrder} from '@/lib/hooks/orders/useOrders';
@@ -72,7 +73,7 @@ function OrderDetails() {
             This order was cancelled. If you weren&apos;t expecting this, please call us at {SHOP.phoneDisplay}.
           </p>
         ) : (
-          <StatusTimeline status={order.status} />
+          <StatusTimeline status={order.status} history={order.statusHistory} />
         )}
         <dl className="mt-6 grid gap-4 border-t-2 border-dashed border-ink/20 pt-5 sm:grid-cols-2">
           <div className="flex gap-3">
@@ -98,22 +99,34 @@ function OrderDetails() {
         </dl>
       </section>
 
-      <section className="mt-6 rounded-[1.75rem] border-2 border-ink bg-linen p-6">
-        <h2 className="text-2xl">Items</h2>
+      <section className="receipt-edge mt-6 bg-linen px-6 pt-6 pb-12 shadow-[0_10px_30px_-18px_rgb(43_36_32/0.6)]">
+        <div className="text-center">
+          <p className="font-display text-2xl">{SHOP.name}</p>
+          <p className="font-hand text-lg text-ink-soft">
+            {order.orderNumber} · {formatPlacedAt(order.createdAt)}
+          </p>
+          <StatusStamp status={order.status} className="mt-3" />
+        </div>
+        <h2 className="mt-5 border-y-2 border-dashed border-ink/30 py-2 text-center font-hand text-xl tracking-[0.2em] uppercase">
+          Items
+        </h2>
         <ul className="mt-4 space-y-2 text-lg">
           {order.items.map(item => (
             <li key={item.menuItemId} className="flex justify-between gap-3">
-              <span>
-                {item.quantity} × {item.name}
+              <span className="flex min-w-0 flex-1 items-baseline gap-2">
+                <span>
+                  {item.quantity} × {item.name}
+                </span>
+                <span aria-hidden="true" className="menu-leader" />
               </span>
               <span className="tabular-nums">{formatPeso(item.lineTotal)}</span>
             </li>
           ))}
         </ul>
-        <div className="mt-5 border-t-2 border-ink/20 pt-4">
+        <div className="mt-5 border-t-2 border-dashed border-ink/30 pt-4">
           <OrderSummary subtotal={order.subtotal} discount={order.discount} total={order.total} />
         </div>
-        <p className="mt-4 text-ink-soft">Pay at the counter when you pick up.</p>
+        <p className="mt-4 text-center font-hand text-lg tracking-[0.12em] text-ink-soft uppercase">Pay at the counter when you pick up</p>
         {order.notes && (
           <p className="mt-3">
             <span className="font-bold">Your note:</span> {order.notes}
@@ -121,7 +134,9 @@ function OrderDetails() {
         )}
       </section>
 
-      <div className="mt-8 flex flex-wrap gap-3">
+      <ReorderButton order={order} className="mt-8" />
+
+      <div className="mt-6 flex flex-wrap gap-3">
         <Link href="/account" className={buttonVariants({variant: 'outline'})}>
           All your orders
         </Link>
