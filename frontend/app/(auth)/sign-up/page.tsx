@@ -11,6 +11,7 @@ import {
   PasswordChecklist,
   PasswordInput
 } from '@/components/auth/form-bits';
+import {SignUpSteps} from '@/components/auth/sign-up-steps';
 import {ContactFields, validateContact, type ContactErrors, type ContactValues} from '@/components/account/contact-fields';
 import {Button} from '@/components/ui/button';
 import {Input} from '@/components/ui/input';
@@ -78,6 +79,7 @@ export default function SignUpPage() {
 
   return (
     <div className="space-y-7">
+      <SignUpSteps current={1} />
       <AuthHeading
         kicker="nice to meet you"
         title="Create your account"

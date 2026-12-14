@@ -1,11 +1,11 @@
 'use client';
 
 import {useEffect} from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {ArrowLeft} from 'lucide-react';
-import {Asterisk, Heart, OpenCircle} from '@/components/brand/doodles';
+import {PhotoStack} from '@/components/auth/photo-stack';
+import {Asterisk, OpenCircle} from '@/components/brand/doodles';
 import {BrandLockup, LogoGirl, Wordmark} from '@/components/brand/logo';
 import {useMeQuery} from '@/lib/hooks/auth/useMeQuery';
 import {afterSignInPath} from '@/lib/auth/redirects';
@@ -23,7 +23,7 @@ export default function AuthLayout({children}: {children: React.ReactNode}) {
   return (
     <div className="grid min-h-screen lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       {/* Left: the shop, in golden light */}
-      <aside className="wood-panel relative hidden overflow-hidden lg:flex lg:flex-col lg:justify-between lg:p-12">
+      <aside className="wood-panel relative hidden overflow-hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:self-start lg:p-12">
         <Asterisk className="absolute right-12 top-14 size-10 text-honey/50" />
         <OpenCircle className="absolute right-24 top-28 size-4 text-honey/50" />
         <Link href="/" className="flex items-center gap-3" aria-label="Ami Bread & Coffee, home">
@@ -33,20 +33,7 @@ export default function AuthLayout({children}: {children: React.ReactNode}) {
           <Wordmark className="w-28 text-cream" />
         </Link>
 
-        <figure className="relative mx-auto my-10 w-full max-w-md -rotate-2 bg-linen p-3 pb-12 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.7)]">
-          <div className="relative aspect-square overflow-hidden">
-            <Image
-              src="/images/shop-interior.webp"
-              alt=""
-              fill
-              sizes="40vw"
-              className="object-cover sepia-[0.15]"
-            />
-          </div>
-          <figcaption className="absolute inset-x-0 bottom-2.5 text-center font-hand text-2xl text-ink">
-            fresh from home <Heart className="inline size-4 text-cocoa" />
-          </figcaption>
-        </figure>
+        <PhotoStack />
 
         <p className="max-w-sm text-cream/80">
           {SHOP.hours.label}. {SHOP.address.short}.
