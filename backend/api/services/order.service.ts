@@ -166,7 +166,8 @@ export const orderService = {
   },
 
   async listForAdmin(group: string) {
-    const statuses = group in STATUS_GROUPS ? STATUS_GROUPS[group] : STATUS_GROUPS.active;
+    // Own keys only, not `in`: `in` also matches built-ins like ?status=constructor.
+    const statuses = Object.prototype.hasOwnProperty.call(STATUS_GROUPS, group) ? STATUS_GROUPS[group] : STATUS_GROUPS.active;
     const [orders, counts] = await Promise.all([orderRepository.list(statuses), orderRepository.countByStatus()]);
     const countMap = Object.fromEntries(ORDER_STATUSES.map(status => [status, 0])) as Record<OrderStatus, number>;
     for (const {_id, count} of counts) countMap[_id] = count;
