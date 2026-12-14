@@ -5,6 +5,8 @@ import {getClientIp} from '../utils/clientIp';
 const enabled = process.env.RATE_LIMIT_ENABLED !== 'false';
 const noop: RequestHandler = (_req, _res, next) => next();
 
+// shortcut: counts live in each server's memory, so on Vercel every instance keeps its own
+// and they reset on restart. Move to a MongoDB store if abuse shows up.
 function makeLimiter(opts: Parameters<typeof rateLimit>[0]): RequestHandler {
   // Count per visitor, not per Vercel proxy server (see utils/clientIp.ts).
   return enabled ? (rateLimit({keyGenerator: getClientIp, ...opts}) as RequestHandler) : noop;
@@ -57,14 +59,6 @@ export const authReadLimiter = makeLimiter({
 export const uploadLimiter = makeLimiter({
   windowMs: 15 * 60 * 1000,
   max: 20,
-  standardHeaders: true,
-  legacyHeaders: false,
-  handler: rateLimitHandler
-});
-
-export const defaultLimiter = makeLimiter({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
   standardHeaders: true,
   legacyHeaders: false,
   handler: rateLimitHandler
