@@ -109,7 +109,7 @@ function Hero() {
 
 function Favorites({ok, favorites}: {ok: boolean; favorites: (MenuItem & {categoryName: string})[]}) {
   return (
-    <section aria-labelledby="favorites-heading" className="screen-section relative mx-auto max-w-6xl px-4 py-10 md:px-8">
+    <section aria-labelledby="favorites-heading" className="screen-section relative mx-auto max-w-6xl overflow-x-clip px-4 py-10 md:px-8">
       <Sparkle className="absolute right-6 top-14 size-10 text-ink/60 md:right-12" />
       <SectionHeading
         id="favorites-heading"

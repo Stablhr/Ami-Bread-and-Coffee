@@ -156,18 +156,19 @@
     width: 100%;
   }
 
-  /* Best-seller showcase: the next product swings in with a 3D turn and
-     then floats gently. The global reduced-motion rule turns this off. */
-  .showcase-stage {
+  /* Best-seller card carousel: cards slide and turn into place; the middle
+     one floats gently. The global reduced-motion rule turns this off. */
+  .coverflow-stage {
     perspective: 1200px;
+    transform-style: preserve-3d;
   }
-  .showcase-in-next {
-    animation: showcase-in-next 0.7s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  .coverflow-card {
+    transition:
+      transform 0.7s cubic-bezier(0.2, 0.75, 0.25, 1),
+      opacity 0.5s ease;
+    will-change: transform;
   }
-  .showcase-in-prev {
-    animation: showcase-in-prev 0.7s cubic-bezier(0.2, 0.75, 0.25, 1) both;
-  }
-  .showcase-float {
+  .coverflow-float {
     animation: showcase-float 5s ease-in-out infinite;
   }
   .showcase-text-in {
@@ -223,28 +224,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-@keyframes showcase-in-next {
-  from {
-    opacity: 0;
-    transform: translateX(40%) rotateY(-75deg) scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes showcase-in-prev {
-  from {
-    opacity: 0;
-    transform: translateX(-40%) rotateY(75deg) scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 
