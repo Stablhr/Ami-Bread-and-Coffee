@@ -4,6 +4,7 @@ import {useState, type FormEvent} from 'react';
 import Link from 'next/link';
 import {useRouter, useSearchParams} from 'next/navigation';
 import {AuthHeading, FormMessage} from '@/components/auth/form-bits';
+import {SignUpSteps} from '@/components/auth/sign-up-steps';
 import {Button} from '@/components/ui/button';
 import {Label} from '@/components/ui/label';
 import {InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot} from '@/components/ui/input-otp';
@@ -74,6 +75,7 @@ export default function VerifyEmailClient() {
 
   return (
     <div className="space-y-7">
+      {!isResetMode && <SignUpSteps current={2} />}
       <AuthHeading
         kicker="almost there"
         title={isResetMode ? 'Check your email' : 'Confirm your email'}
