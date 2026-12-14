@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {ChevronRight, ClipboardList} from 'lucide-react';
 import {RequireRole} from '@/components/auth/require-role';
 import {AccountDetails} from '@/components/account/account-details';
+import {MemberCard} from '@/components/account/member-card';
 import {Heart} from '@/components/brand/doodles';
 import {SectionHeading} from '@/components/brand/section-heading';
 import {StatusBadge} from '@/components/orders/status-badge';
@@ -24,7 +25,11 @@ export default function AccountPage() {
             description="Your Ami account: your details and your orders."
           />
 
-          <div className="mt-10 grid gap-6 md:grid-cols-[1fr_1.4fr]">
+          <div className="mt-10">
+            <MemberCard user={user} />
+          </div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-[1fr_1.4fr]">
             <AccountDetails user={user} />
 
             <YourOrders />
