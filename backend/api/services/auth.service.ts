@@ -9,6 +9,7 @@ import {refreshSessionRepository} from '../repositories/refreshSession.repositor
 import {ApiError} from '../utils/error';
 import {emailService} from './email.service';
 import {ErrorCodes} from '../constants/errorCodes';
+import {logger} from '../logging/logger';
 import {verificationCodeEmailTemplate} from '../templates/verificationCodeEmail';
 import {resetPasswordEmailTemplate} from '../templates/resetPasswordEmail';
 
@@ -159,12 +160,18 @@ export const authService = {
         recipientName: data.firstName
       });
 
-      await emailService.sendEmail({
-        to: data.email,
-        subject: emailTpl.subject,
-        text: emailTpl.text,
-        html: emailTpl.html
-      });
+      // The account is already saved: if the email fails, still send them to the
+      // verify page, where "Resend code" can try again.
+      try {
+        await emailService.sendEmail({
+          to: data.email,
+          subject: emailTpl.subject,
+          text: emailTpl.text,
+          html: emailTpl.html
+        });
+      } catch (emailErr) {
+        logger.error({err: emailErr, userId: user.id}, 'verification email failed on register');
+      }
 
       return {id: user.id, email: user.email};
     } catch (err: unknown) {
