@@ -24,6 +24,13 @@ import {formatPickup, formatPlacedAt} from '@/lib/pickup';
 import {formatPeso} from '@/lib/shop';
 import {cn} from '@/lib/utils';
 
+/** The "To do" view: one column per step, so cards move left to right. */
+const BOARD: {status: OrderStatus; label: string; empty: string}[] = [
+  {status: 'received', label: 'New', empty: 'No new orders.'},
+  {status: 'preparing', label: 'Preparing', empty: 'Nothing in the oven.'},
+  {status: 'ready', label: 'Ready for pickup', empty: 'Nothing waiting.'}
+];
+
 const TABS: {value: AdminOrderFilter; label: string}[] = [
   {value: 'active', label: 'To do'},
   {value: 'completed', label: 'Picked up'},
@@ -66,7 +73,7 @@ export default function AdminOrdersPage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 md:px-8">
+    <div className="mx-auto max-w-7xl px-4 pt-4 pb-10 md:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-sans text-3xl font-extrabold">Orders</h1>
@@ -117,21 +124,51 @@ export default function AdminOrdersPage() {
           <PageLoading label="Loading orders…" />
         ) : isError ? (
           <FormMessage tone="error">{getFriendlyErrorMessage(error, 'Could not load orders.')}</FormMessage>
-        ) : orders.length === 0 ? (
+        ) : orders.length === 0 && filter !== 'active' ? (
           <p className="rounded-2xl border-2 border-dashed border-ink/40 bg-linen p-8 text-center text-lg text-ink-soft">
-            {filter === 'active' ? 'No orders to prepare right now.' : 'No orders here yet.'}
+            No orders here yet.
           </p>
         ) : (
-          <ul className="grid gap-4 lg:grid-cols-2">
-            {orders.map(order => (
-              <OrderCard
-                key={order.id}
-                order={order}
-                busy={update.isPending && update.variables?.id === order.id}
-                onMove={status => move(order, status)}
-              />
-            ))}
-          </ul>
+          filter === 'active' ? (
+            <div className="grid gap-5 lg:grid-cols-3 lg:items-start">
+              {BOARD.map(column => {
+                const inColumn = orders.filter(order => order.status === column.status);
+                return (
+                  <section key={column.status} aria-labelledby={`col-${column.status}`} className="rounded-2xl bg-paper-deep/70 p-3">
+                    <h2 id={`col-${column.status}`} className="flex items-center justify-between px-2 pb-3 font-sans text-lg font-extrabold">
+                      {column.label}
+                      <span className="rounded-full bg-ink px-2.5 text-sm text-cream">{inColumn.length}</span>
+                    </h2>
+                    {inColumn.length === 0 ? (
+                      <p className="rounded-xl border-2 border-dashed border-ink/25 p-5 text-center text-ink-soft">{column.empty}</p>
+                    ) : (
+                      <ul className="space-y-4">
+                        {inColumn.map(order => (
+                          <OrderCard
+                            key={order.id}
+                            order={order}
+                            busy={update.isPending && update.variables?.id === order.id}
+                            onMove={status => move(order, status)}
+                          />
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                );
+              })}
+            </div>
+          ) : (
+            <ul className="grid gap-4 lg:grid-cols-2">
+              {orders.map(order => (
+                <OrderCard
+                  key={order.id}
+                  order={order}
+                  busy={update.isPending && update.variables?.id === order.id}
+                  onMove={status => move(order, status)}
+                />
+              ))}
+            </ul>
+          )
         )}
       </div>
 
@@ -175,7 +212,7 @@ function OrderCard({order, busy, onMove}: {order: Order; busy: boolean; onMove: 
   return (
     <li
       className={cn(
-        'flex flex-col rounded-2xl border-2 bg-linen p-5',
+        'board-card-in flex flex-col rounded-2xl border-2 bg-linen p-5',
         order.status === 'received' ? 'border-[#1d4ed8] shadow-[0_0_0_3px_rgb(29_78_216/0.15)]' : 'border-ink/80'
       )}
     >

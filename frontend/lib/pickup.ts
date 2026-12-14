@@ -25,6 +25,9 @@ function manilaParts(date: Date) {
   return {date: `${get('year')}-${get('month')}-${get('day')}`, minutes: Number(get('hour')) * 60 + Number(get('minute'))};
 }
 
+/** The Manila calendar date of a moment, e.g. "2026-12-15". */
+export const manilaDate = (date: Date) => manilaParts(date).date;
+
 const pad = (n: number) => String(n).padStart(2, '0');
 const toTime = (minutes: number) => `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
 

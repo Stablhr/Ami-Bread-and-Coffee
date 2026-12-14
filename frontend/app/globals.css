@@ -198,6 +198,13 @@
   .step-pulse {
     animation: step-pulse 2s ease-in-out infinite;
   }
+  /* Admin: order cards slide into their new column; the new-order banner flashes. */
+  .board-card-in {
+    animation: showcase-text-in 0.4s ease-out both;
+  }
+  .new-order-flash {
+    animation: new-order-flash 1s ease-in-out 3;
+  }
   .showcase-text-in {
     animation: showcase-text-in 0.5s 0.2s ease-out both;
   }
@@ -314,5 +321,12 @@
   }
   50% {
     box-shadow: 0 0 0 8px rgb(139 69 30 / 0);
+  }
+}
+
+@keyframes new-order-flash {
+  50% {
+    background-color: #e0a64b;
+    color: #2b2420;
   }
 }
