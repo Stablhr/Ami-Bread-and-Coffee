@@ -1,6 +1,6 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import {randomUUID} from 'crypto';
+import {randomInt, randomUUID} from 'crypto';
 import {env} from '../config/env';
 import {userRepository} from '../repositories/user.repository';
 import type {UserAddress} from '../models/User.model';
@@ -14,7 +14,7 @@ import {verificationCodeEmailTemplate} from '../templates/verificationCodeEmail'
 import {resetPasswordEmailTemplate} from '../templates/resetPasswordEmail';
 
 function generateVerificationCode() {
-  return Math.floor(100000 + Math.random() * 900000).toString();
+  return randomInt(100000, 1000000).toString();
 }
 
 function getVerificationExpiry(minutes: number) {
