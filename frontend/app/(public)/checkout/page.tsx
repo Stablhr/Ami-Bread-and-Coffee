@@ -10,9 +10,9 @@ import {FormMessage} from '@/components/auth/form-bits';
 import {RequireRole} from '@/components/auth/require-role';
 import {SectionHeading} from '@/components/brand/section-heading';
 import {OrderSummary} from '@/components/cart/order-summary';
+import {PickupPicker} from '@/components/cart/pickup-picker';
 import {Button, buttonVariants} from '@/components/ui/button';
 import {Label} from '@/components/ui/label';
-import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select';
 import {Textarea} from '@/components/ui/textarea';
 import {hasOrderingProfile, type MeUser} from '@/lib/api/authApi';
 import {getFriendlyErrorMessage} from '@/lib/api/getFriendlyErrorMessage';
@@ -20,7 +20,7 @@ import {useCheckedCart} from '@/lib/cart/use-checked-cart';
 import {usePlaceOrder} from '@/lib/hooks/orders/useOrders';
 import {formatAddress} from '@/lib/address';
 import {formatPhone} from '@/lib/orders';
-import {pickupDays, pickupSlots, timeLabel, toPickupIso} from '@/lib/pickup';
+import {pickupDays, pickupSlots, toPickupIso} from '@/lib/pickup';
 import {formatPeso, SHOP} from '@/lib/shop';
 
 export default function CheckoutPage() {
@@ -82,8 +82,6 @@ function Checkout({user}: {user: MeUser}) {
     );
   };
 
-  const dayItems = days.map(d => ({value: d.value, label: d.label}));
-  const timeItems = slots.map(slot => ({value: slot, label: timeLabel(slot)}));
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 md:px-8 md:py-16">
@@ -94,7 +92,7 @@ function Checkout({user}: {user: MeUser}) {
       <SectionHeading as="h1" kicker="last step" title="Checkout" className="mt-2" />
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-start">
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <section className="rounded-[1.75rem] border-2 border-ink bg-linen p-6">
             <h2 className="text-2xl">Contact and address</h2>
             <p className="mt-1 text-ink-soft">
@@ -152,44 +150,22 @@ function Checkout({user}: {user: MeUser}) {
               <Store aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-cocoa" />
               {SHOP.address.line1}, {SHOP.address.line2}
             </p>
-            <div className="mt-5 grid gap-5 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label htmlFor="pickup-day">Day</Label>
-                <Select items={dayItems} value={day || null} onValueChange={value => typeof value === 'string' && setDay(value)}>
-                  <SelectTrigger id="pickup-day">
-                    <SelectValue placeholder="Choose a day" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {dayItems.map(item => (
-                      <SelectItem key={item.value} value={item.value}>
-                        {item.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="pickup-time">Time</Label>
-                <Select
-                  items={timeItems}
-                  value={chosenTime || null}
-                  onValueChange={value => {
-                    if (typeof value === 'string') setTime(value);
-                    setErrors(prev => ({...prev, time: undefined}));
-                  }}
-                >
-                  <SelectTrigger id="pickup-time" aria-invalid={Boolean(errors.time) || undefined}>
-                    <SelectValue placeholder="Choose a time" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {timeItems.map(item => (
-                      <SelectItem key={item.value} value={item.value}>
-                        {item.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+            <div className="mt-5">
+              <PickupPicker
+                days={days}
+                day={day}
+                onDayChange={value => {
+                  setDay(value);
+                  setTime('');
+                }}
+                slots={slots}
+                time={chosenTime}
+                onTimeChange={value => {
+                  setTime(value);
+                  setErrors(prev => ({...prev, time: undefined}));
+                }}
+                invalid={Boolean(errors.time)}
+              />
             </div>
             <p className={errors.time ? 'mt-2 text-sm font-bold text-tomato' : 'mt-2 text-sm text-ink-soft'}>
               {errors.time ?? 'Pickup between 7:30 AM and 8:30 PM, at least 30 minutes from now.'}
