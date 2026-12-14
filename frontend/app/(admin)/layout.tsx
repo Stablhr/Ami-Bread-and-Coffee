@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {RequireRole} from '@/components/auth/require-role';
+import {NewOrderAlert} from '@/components/admin/new-order-alert';
 import {SignOutButton} from '@/components/auth/sign-out-button';
 import {LogoGirl, Wordmark} from '@/components/brand/logo';
 import {cn} from '@/lib/utils';
@@ -63,6 +64,7 @@ export default function AdminLayout({children}: {children: React.ReactNode}) {
               </ul>
             </nav>
           </header>
+          <NewOrderAlert />
           <main id="main-content" className="flex-1">{children}</main>
         </div>
       )}
