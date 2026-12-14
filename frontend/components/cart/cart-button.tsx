@@ -23,8 +23,9 @@ export function CartButton({className}: {className?: string}) {
       <ShoppingBasket aria-hidden="true" className="size-6" />
       {count > 0 && (
         <span
+          key={count}
           aria-hidden="true"
-          className="absolute -right-1.5 -top-1.5 flex min-w-6 items-center justify-center rounded-full border-2 border-paper bg-cocoa px-1 text-xs font-extrabold text-cream"
+          className="cart-bump absolute -right-1.5 -top-1.5 flex min-w-6 items-center justify-center rounded-full border-2 border-paper bg-cocoa px-1 text-xs font-extrabold text-cream"
         >
           {count > 99 ? '99+' : count}
         </span>

@@ -28,7 +28,7 @@ export function SamplerBoxCard({
     <section
       aria-labelledby="sampler-heading"
       id="sampler-box"
-      className={cn('break-inside-avoid rounded-[1.75rem] border-[3px] border-ink bg-linen p-5 md:p-6', className)}
+      className={cn('break-inside-avoid scroll-mt-[var(--menu-tabs-offset,7rem)] rounded-[1.75rem] border-[3px] border-ink bg-linen p-5 md:p-6', className)}
     >
       <div className="text-center">
         <p className="font-script text-lg text-cocoa">sourdough</p>

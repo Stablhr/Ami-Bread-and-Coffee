@@ -9,7 +9,7 @@ export function MenuCategoryBlock({category}: {category: MenuCategory}) {
   const deal = category.items.find(item => item.deal)?.deal;
 
   return (
-    <section aria-labelledby={`cat-${category.slug}`} id={category.slug} className="break-inside-avoid">
+    <section aria-labelledby={`cat-${category.slug}`} id={category.slug} className="break-inside-avoid scroll-mt-[var(--menu-tabs-offset,7rem)]">
       <h2 id={`cat-${category.slug}`} className="text-3xl md:text-[2.1rem]">
         {category.name}
       </h2>

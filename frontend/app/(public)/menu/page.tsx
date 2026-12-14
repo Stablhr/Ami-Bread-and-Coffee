@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import {Asterisk, Heart, OpenCircle, Swoosh} from '@/components/brand/doodles';
 import {LogoGirl, Wordmark} from '@/components/brand/logo';
 import {MenuCategoryBlock} from '@/components/menu/menu-category-block';
+import {MenuTabs} from '@/components/menu/menu-tabs';
 import {MenuUnavailable} from '@/components/menu/menu-unavailable';
 import {SamplerBoxCard} from '@/components/menu/sampler-box-card';
 import {SpecialsShelf} from '@/components/menu/specials-shelf';
@@ -24,7 +25,7 @@ export default async function MenuPage() {
   const menu = await getMenu();
 
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative overflow-x-clip">
       <Swoosh className="pointer-events-none absolute -right-20 top-0 size-80 text-ink/[0.08]" />
 
       <div className="mx-auto max-w-6xl px-4 pt-12 md:px-8 md:pt-16">
@@ -60,28 +61,14 @@ function MenuSheets({categories}: {categories: MenuCategory[]}) {
 
   return (
     <>
-      {/* Jump links */}
-      <nav aria-label="Menu sections" className="mt-8 py-3">
-        <ul className="flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:justify-center">
-          {categories.map(category => (
-            <li key={category.slug} className="shrink-0">
-              <a
-                href={`#${category.slug}`}
-                className="inline-flex min-h-11 items-center rounded-full border-2 border-ink bg-linen px-4 font-hand text-lg text-ink hover:bg-cocoa hover:text-cream"
-              >
-                {category.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <MenuTabs categories={categories.map(({slug, name}) => ({slug, name}))} />
 
       <p className="mt-4 text-center text-ink-soft">Tap any item to see its photo, ingredients and allergens.</p>
       <GuestOrderNotice className="mt-4" />
 
       <div className="space-y-12 py-10 md:py-14">
         {specials && specials.items.length > 0 && (
-          <section id={specials.slug} aria-labelledby="specials-heading" className="scroll-mt-28">
+          <section id={specials.slug} aria-labelledby="specials-heading" className="scroll-mt-[var(--menu-tabs-offset,7rem)]">
             <div className="text-center">
               <p className="font-script text-xl text-cocoa">just for now</p>
               <h2 id="specials-heading" className="mt-3 text-4xl">
