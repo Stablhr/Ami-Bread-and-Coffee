@@ -171,6 +171,14 @@
   .coverflow-float {
     animation: showcase-float 5s ease-in-out infinite;
   }
+  /* Cart feedback: the header badge bounces when the count changes and
+     the menu's "+" pops when it turns into a check. */
+  .cart-bump {
+    animation: cart-bump 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .add-pop {
+    animation: add-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
   .showcase-text-in {
     animation: showcase-text-in 0.5s 0.2s ease-out both;
   }
@@ -244,6 +252,27 @@
   }
   to {
     opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cart-bump {
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes add-pop {
+  0% {
+    transform: scale(0.7) rotate(-20deg);
+  }
+  100% {
     transform: none;
   }
 }

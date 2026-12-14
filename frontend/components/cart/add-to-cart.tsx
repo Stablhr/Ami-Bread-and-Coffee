@@ -133,7 +133,7 @@ export function QuickAdd({item, categoryKey, className}: {item: MenuItem; catego
       }}
       className={cn(
         'flex size-11 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
-        justAdded ? 'border-leaf bg-leaf text-cream' : 'border-ink/70 bg-linen text-ink hover:border-cocoa hover:bg-cocoa hover:text-cream',
+        justAdded ? 'add-pop border-leaf bg-leaf text-cream' : 'border-ink/70 bg-linen text-ink hover:border-cocoa hover:bg-cocoa hover:text-cream',
         className
       )}
       aria-label={justAdded ? `${item.name} added to cart` : `Add ${item.name} to cart`}
