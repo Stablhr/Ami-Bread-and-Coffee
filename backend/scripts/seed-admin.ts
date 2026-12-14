@@ -12,11 +12,16 @@ if (!MONGO_URI) {
 }
 
 const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL || 'admin@example.com';
-const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD || 'Admin123!';
+const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD;
 const ADMIN_FIRST_NAME = process.env.SEED_ADMIN_FIRST_NAME || 'Admin';
 const ADMIN_LAST_NAME = process.env.SEED_ADMIN_LAST_NAME || 'User';
 
 async function seed() {
+  // No built-in default: a known password would let anyone into the shop's admin.
+  if (!ADMIN_PASSWORD) {
+    console.error('Set SEED_ADMIN_PASSWORD in backend/.env first.');
+    process.exit(1);
+  }
   try {
     await mongoose.connect(MONGO_URI!);
     console.log('Connected to MongoDB');
@@ -40,8 +45,7 @@ async function seed() {
 
     console.log(`Admin created successfully:`);
     console.log(`  Email:    ${ADMIN_EMAIL}`);
-    console.log(`  Password: ${ADMIN_PASSWORD}`);
-    console.log(`\nChange the default password after first login!`);
+    console.log('  Password: the one in SEED_ADMIN_PASSWORD');
 
     await mongoose.disconnect();
   } catch (error) {
