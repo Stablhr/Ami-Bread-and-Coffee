@@ -15,6 +15,7 @@ import {
 } from '../dtos/auth.dto';
 import {
   authLimiter,
+  loginLimiter,
   authActionLimiter,
   authReadLimiter
 } from '../middleware/rateLimit';
@@ -25,40 +26,40 @@ const router = Router();
 
 router.post(
   '/register',
-  authLimiter,
+  authLimiter(),
   validate(registerDto),
   authController.register
 );
-router.post('/verify', authLimiter, validate(verifyDto), authController.verify);
+router.post('/verify', authLimiter(), validate(verifyDto), authController.verify);
 router.post(
   '/resend-verification',
-  authLimiter,
+  authLimiter(),
   validate(resendVerificationDto),
   authController.resendVerification
 );
-router.post('/login', authLimiter, validate(loginDto), authController.login);
+router.post('/login', loginLimiter, validate(loginDto), authController.login);
 
 router.post(
   '/forgot-password',
-  authLimiter,
+  authLimiter(),
   validate(forgotPasswordDto),
   authController.forgotPassword
 );
 router.post(
   '/verify-reset-code',
-  authLimiter,
+  authLimiter(),
   validate(verifyDto),
   authController.verifyResetCode
 );
 router.post(
   '/resend-reset-code',
-  authLimiter,
+  authLimiter(),
   validate(resendResetCodeDto),
   authController.resendResetCode
 );
 router.post(
   '/reset-password',
-  authLimiter,
+  authLimiter(),
   validate(resetPasswordDto),
   authController.resetPassword
 );
