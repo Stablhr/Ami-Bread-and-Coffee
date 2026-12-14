@@ -5,12 +5,12 @@ import {Asterisk, Heart, OpenCircle, Sparkle, Swoosh, WavyRule} from '@/componen
 import {LogoGirl, Wordmark} from '@/components/brand/logo';
 import {SectionHeading} from '@/components/brand/section-heading';
 import {MenuUnavailable} from '@/components/menu/menu-unavailable';
-import {ProductPhoto} from '@/components/menu/product-photo';
+import {BestSellerShowcase} from '@/components/menu/best-seller-showcase';
 import {SamplerBoxCard} from '@/components/menu/sampler-box-card';
 import {SpecialsShelf} from '@/components/menu/specials-shelf';
 import {buttonVariants} from '@/components/ui/button';
 import {getMenu, type MenuItem} from '@/lib/api/menuApi';
-import {formatPeso, MAP_DIRECTIONS_URL, SHOP} from '@/lib/shop';
+import {MAP_DIRECTIONS_URL, SHOP} from '@/lib/shop';
 
 export default async function HomePage() {
   const menu = await getMenu();
@@ -42,7 +42,7 @@ export default async function HomePage() {
 
 function Hero() {
   return (
-    <section aria-labelledby="hero-heading" className="wood-panel relative overflow-hidden">
+    <section aria-labelledby="hero-heading" className="screen-section wood-panel relative overflow-hidden">
       <Swoosh className="absolute -left-16 -top-10 size-64 text-cream/[0.07]" />
       <Asterisk className="absolute left-[46%] top-12 hidden size-9 text-honey/50 md:block" />
       <OpenCircle className="absolute left-[42%] bottom-16 hidden size-4 text-honey/50 md:block" />
@@ -109,7 +109,7 @@ function Hero() {
 
 function Favorites({ok, favorites}: {ok: boolean; favorites: (MenuItem & {categoryName: string})[]}) {
   return (
-    <section aria-labelledby="favorites-heading" className="relative mx-auto max-w-6xl px-4 py-16 md:px-8 md:py-20">
+    <section aria-labelledby="favorites-heading" className="screen-section relative mx-auto max-w-6xl px-4 py-10 md:px-8">
       <Sparkle className="absolute right-6 top-14 size-10 text-ink/60 md:right-12" />
       <SectionHeading
         id="favorites-heading"
@@ -119,35 +119,7 @@ function Favorites({ok, favorites}: {ok: boolean; favorites: (MenuItem & {catego
       />
 
       {ok && favorites.length > 0 ? (
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {favorites.map((item, index) => (
-            <li key={item.id} className={index % 2 === 0 ? 'rotate-[-0.6deg]' : 'rotate-[0.6deg]'}>
-              <Link
-                href={`/menu/${item.slug}`}
-                className="group relative flex h-full flex-col rounded-2xl border-2 border-ink bg-linen p-5 transition-transform hover:-translate-y-1"
-              >
-              {/* little punched hole + string, like a bakery tag */}
-              <span aria-hidden="true" className="absolute right-5 top-5 z-10 size-3 rounded-full border-2 border-ink bg-paper" />
-              {item.imageUrl && (
-                <ProductPhoto url={item.imageUrl} alt="" sizes="(min-width: 1024px) 340px, 90vw" className="mb-4 aspect-[4/3] w-full" />
-              )}
-              <p className="font-hand text-base tracking-[0.14em] text-ink-soft uppercase">{item.categoryName}</p>
-              <h3 className="mt-2 flex-1 font-hand text-[1.7rem] leading-tight text-ink group-hover:text-cocoa">
-                {item.name}
-                <Heart className="ml-2 inline size-4 -translate-y-1 text-cocoa" />
-              </h3>
-              <div className="mt-4 flex items-end justify-between border-t-2 border-dashed border-ink/30 pt-3">
-                <span className="font-display text-3xl text-cocoa">{formatPeso(item.price)}</span>
-                {item.deal && (
-                  <span className="font-hand text-lg text-ink-soft">
-                    {item.deal.quantity} for {formatPeso(item.deal.price)}
-                  </span>
-                )}
-              </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <BestSellerShowcase items={favorites} />
       ) : (
         <MenuUnavailable />
       )}
@@ -164,7 +136,7 @@ function Favorites({ok, favorites}: {ok: boolean; favorites: (MenuItem & {catego
 
 function Specials({items}: {items: MenuItem[]}) {
   return (
-    <section aria-labelledby="specials-heading" className="border-b-4 border-double border-ink/70 bg-paper-deep/50">
+    <section aria-labelledby="specials-heading" className="screen-section border-b-4 border-double border-ink/70 bg-paper-deep/50">
       <div className="mx-auto max-w-6xl px-4 py-16 md:px-8">
         <SectionHeading
           id="specials-heading"
@@ -180,7 +152,7 @@ function Specials({items}: {items: MenuItem[]}) {
 
 function SamplerFeature({price, href}: {price?: number; href?: string}) {
   return (
-    <section aria-labelledby="sampler-feature-heading" className="border-y-4 border-double border-ink/70 bg-paper-deep/60">
+    <section aria-labelledby="sampler-feature-heading" className="screen-section border-y-4 border-double border-ink/70 bg-paper-deep/60">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:px-8">
         <div>
           <SectionHeading
@@ -204,7 +176,7 @@ function HowItWorks() {
     {title: 'Pre-order for pickup', body: 'Add items to your cart, choose a pickup time, and pay when you collect.'}
   ];
   return (
-    <section aria-labelledby="how-heading" className="mx-auto max-w-6xl px-4 py-16 md:px-8 md:py-20">
+    <section aria-labelledby="how-heading" className="screen-section mx-auto max-w-6xl px-4 py-16 md:px-8">
       <SectionHeading
         id="how-heading"
         kicker="good things take time"
@@ -241,7 +213,7 @@ function HowItWorks() {
 
 function VisitStrip() {
   return (
-    <section aria-labelledby="visit-heading" className="mx-auto max-w-6xl px-4 pb-20 md:px-8">
+    <section aria-labelledby="visit-heading" className="screen-section mx-auto max-w-6xl px-4 py-16 md:px-8">
       <div className="relative overflow-hidden rounded-[2rem] border-[3px] border-ink bg-linen p-6 md:p-10">
         <Asterisk className="absolute right-8 top-8 size-10 text-ink/70" />
         <div className="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-center">

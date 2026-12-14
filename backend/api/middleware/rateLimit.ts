@@ -18,9 +18,21 @@ const rateLimitHandler: RequestHandler = (_req, res) => {
   });
 };
 
-export const authLimiter = makeLimiter({
+/** A fresh limiter per auth route, so register, verify and login don't share one budget of 5. */
+export const authLimiter = () =>
+  makeLimiter({
+    windowMs: 15 * 60 * 1000,
+    max: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: rateLimitHandler
+  });
+
+/** Login only counts failed attempts, so signing in normally never locks anyone out. */
+export const loginLimiter = makeLimiter({
   windowMs: 15 * 60 * 1000,
-  max: 5,
+  max: 10,
+  skipSuccessfulRequests: true,
   standardHeaders: true,
   legacyHeaders: false,
   handler: rateLimitHandler
