@@ -17,7 +17,7 @@ function InputOTP({
     <OTPInput
       data-slot="input-otp"
       containerClassName={cn(
-        "cn-input-otp flex items-center has-disabled:opacity-50",
+        "cn-input-otp flex items-center gap-3 sm:gap-2 has-disabled:opacity-50",
         containerClassName
       )}
       spellCheck={false}
@@ -32,7 +32,7 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="input-otp-group"
       className={cn(
-        "flex items-center gap-2 has-aria-invalid:border-destructive has-aria-invalid:ring-1 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40",
+        "flex items-center gap-1.5 sm:gap-2 has-aria-invalid:border-destructive has-aria-invalid:ring-1 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40",
         className
       )}
       {...props}
@@ -55,7 +55,7 @@ function InputOTPSlot({
       data-slot="input-otp-slot"
       data-active={isActive}
       className={cn(
-        "relative flex size-12 items-center justify-center rounded-xl border-2 border-ink/70 bg-linen font-hand text-2xl text-ink transition-all outline-none sm:size-14 aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-cocoa data-[active=true]:ring-4 data-[active=true]:ring-cocoa/20 data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 dark:bg-input/30 dark:data-[active=true]:aria-invalid:ring-destructive/40",
+        "relative flex size-10 items-center justify-center rounded-xl border-2 border-ink/70 bg-linen font-hand text-2xl text-ink transition-all outline-none sm:size-12 md:size-14 aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-cocoa data-[active=true]:ring-4 data-[active=true]:ring-cocoa/20 data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 dark:bg-input/30 dark:data-[active=true]:aria-invalid:ring-destructive/40",
         className
       )}
       {...props}
@@ -74,7 +74,7 @@ function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="input-otp-separator"
-      className="flex items-center [&_svg:not([class*='size-'])]:size-4"
+      className="hidden items-center sm:flex [&_svg:not([class*='size-'])]:size-4"
       role="separator"
       {...props}
     >
