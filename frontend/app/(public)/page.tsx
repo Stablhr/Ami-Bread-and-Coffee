@@ -8,6 +8,7 @@ import {MenuUnavailable} from '@/components/menu/menu-unavailable';
 import {BestSellerShowcase} from '@/components/menu/best-seller-showcase';
 import {SamplerBoxCard} from '@/components/menu/sampler-box-card';
 import {SpecialsShelf} from '@/components/menu/specials-shelf';
+import {HeroCup} from '@/components/three/lazy';
 import {buttonVariants} from '@/components/ui/button';
 import {getMenu, type MenuItem} from '@/lib/api/menuApi';
 import {MAP_DIRECTIONS_URL, SHOP} from '@/lib/shop';
@@ -101,6 +102,8 @@ function Hero() {
           <span className="absolute -left-4 -top-6 flex size-24 items-center justify-center rounded-full border-[3px] border-ink bg-paper shadow-[3px_3px_0_0_var(--ink)] md:-left-8 md:size-28">
             <LogoGirl className="w-12 md:w-14" />
           </span>
+          {/* 3D cup sitting in front of the photo's corner (only with WebGL) */}
+          <HeroCup className="pointer-events-none absolute -right-4 -bottom-10 h-64 w-56 md:-right-12 md:-bottom-8 md:h-80 md:w-72" />
         </div>
       </div>
     </section>
