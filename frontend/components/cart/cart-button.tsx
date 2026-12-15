@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {ArrowRight, ShoppingBasket} from 'lucide-react';
 import {CartLines} from './cart-lines';
 import {OrderSummary} from './order-summary';
+import {EmptyState} from '@/components/layout/empty-state';
 import {buttonVariants} from '@/components/ui/button';
 import {Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger} from '@/components/ui/sheet';
 import {useCart} from '@/lib/cart/cart-store';
@@ -57,14 +58,13 @@ function CartDrawerBody({close}: {close: () => void}) {
       </SheetHeader>
 
       {lines.length === 0 ? (
-        <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
-          <ShoppingBasket aria-hidden="true" className="size-12 text-cocoa" />
-          <p className="mt-4 font-hand text-2xl">Your cart is empty.</p>
-          <p className="mt-1 text-ink-soft">Tap the + next to anything on the menu.</p>
-          <Link href="/menu" onClick={close} className={cn(buttonVariants({size: 'lg'}), 'mt-6')}>
-            Browse the menu
-          </Link>
-        </div>
+        <EmptyState
+          className="flex-1 justify-center p-8"
+          title="Your cart is empty."
+          body="Tap the + next to anything on the menu."
+          action={{href: '/menu', label: 'Browse the menu'}}
+          onAction={close}
+        />
       ) : (
         <>
           <div className="flex-1 overflow-y-auto px-5">

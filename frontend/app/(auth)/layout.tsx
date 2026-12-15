@@ -55,7 +55,7 @@ export default function AuthLayout({children}: {children: React.ReactNode}) {
           </Link>
         </div>
         <main id="main-content" className="flex flex-1 items-center justify-center py-10">
-          <div className="w-full max-w-md rounded-[1.75rem] border-[3px] border-ink bg-linen p-6 shadow-[6px_6px_0_0_var(--ink)] md:p-8">
+          <div className="w-full max-w-md rounded-[1.75rem] border-[3px] border-ink bg-linen p-4 shadow-[6px_6px_0_0_var(--ink)] sm:p-6 md:p-8">
             {children}
           </div>
         </main>

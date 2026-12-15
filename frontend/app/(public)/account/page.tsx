@@ -4,11 +4,12 @@ import Link from 'next/link';
 import {ChevronRight, ClipboardList} from 'lucide-react';
 import {RequireRole} from '@/components/auth/require-role';
 import {AccountDetails} from '@/components/account/account-details';
+import {EmptyState} from '@/components/layout/empty-state';
+import {Skeleton} from '@/components/layout/skeleton';
 import {MemberCard} from '@/components/account/member-card';
 import {Heart} from '@/components/brand/doodles';
 import {SectionHeading} from '@/components/brand/section-heading';
 import {StatusBadge} from '@/components/orders/status-badge';
-import {buttonVariants} from '@/components/ui/button';
 import {useMyOrders} from '@/lib/hooks/orders/useOrders';
 import {formatPickup} from '@/lib/pickup';
 import {formatPeso} from '@/lib/shop';
@@ -56,17 +57,24 @@ function YourOrders() {
       </h2>
 
       {isPending ? (
-        <p className="mt-4 text-ink-soft">Loading your orders…</p>
+        <div role="status" className="mt-4 space-y-4">
+          <span className="sr-only">Loading your orders…</span>
+          {[0, 1, 2].map(i => (
+            <div key={i} className="space-y-2">
+              <Skeleton className="h-5 w-40" />
+              <Skeleton className="h-4 w-full" />
+            </div>
+          ))}
+        </div>
       ) : isError ? (
         <p className="mt-4 font-bold text-tomato">We couldn&apos;t load your orders. Please refresh the page.</p>
       ) : orders.length === 0 ? (
-        <>
-          <p className="mt-3 font-hand text-xl text-ink">No orders yet.</p>
-          <p className="mt-1 text-ink-soft">Add something from the menu to your cart and check out for pickup.</p>
-          <Link href="/menu" className={`${buttonVariants()} mt-5`}>
-            Browse the menu
-          </Link>
-        </>
+        <EmptyState
+          className="mt-6"
+          title="No orders yet."
+          body="Add something from the menu to your cart and check out for pickup."
+          action={{href: '/menu', label: 'Browse the menu'}}
+        />
       ) : (
         <ul className="mt-4 divide-y-2 divide-dashed divide-ink/20">
           {orders.map(order => (

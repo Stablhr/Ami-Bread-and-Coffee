@@ -1,10 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import {ArrowRight, ShoppingBasket} from 'lucide-react';
+import {ArrowRight} from 'lucide-react';
 import {RequireRole} from '@/components/auth/require-role';
 import {CartLines} from '@/components/cart/cart-lines';
 import {OrderSummary} from '@/components/cart/order-summary';
+import {EmptyState} from '@/components/layout/empty-state';
 import {SectionHeading} from '@/components/brand/section-heading';
 import {buttonVariants} from '@/components/ui/button';
 import {useCheckedCart} from '@/lib/cart/use-checked-cart';
@@ -22,13 +23,12 @@ function Cart() {
       <SectionHeading as="h1" kicker="almost yours" title="Your cart" />
 
       {lines.length === 0 ? (
-        <div className="mt-10 rounded-[1.75rem] border-2 border-dashed border-ink/50 bg-linen p-8 text-center">
-          <ShoppingBasket aria-hidden="true" className="mx-auto size-12 text-cocoa" />
-          <p className="mt-4 font-hand text-2xl">Your cart is empty.</p>
-          <p className="mt-1 text-ink-soft">Browse the menu and tap the + next to anything you like.</p>
-          <Link href="/menu" className={`${buttonVariants({size: 'lg'})} mt-6`}>
-            Browse the menu
-          </Link>
+        <div className="mt-10 rounded-[1.75rem] border-2 border-dashed border-ink/50 bg-linen p-8">
+          <EmptyState
+            title="Your cart is empty."
+            body="Browse the menu and tap the + next to anything you like."
+            action={{href: '/menu', label: 'Browse the menu'}}
+          />
         </div>
       ) : (
         <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-start">
